@@ -94,7 +94,14 @@ Bundle the fonts in `res/font`, because the app is offline and can't rely on dow
 | labelMedium | Jakarta | 13 / 18 | 600 | 0 |
 | labelSmall | DM Mono | 11 / 14 | 500 | +1.2, upper case |
 
-Add one extra style, `PustakaTypography.stamp` (DM Mono 500, upper case, +1.5 tracking), for stamps.
+Add two extra styles on `PustakaTypography`, outside M3's `Typography`:
+
+| Extra style | Family | Size / line | Weight | Tracking | Use |
+|---|---|---|---|---|---|
+| `stamp` | DM Mono | 12 / 16 | 500 | +1.5, upper case | Stamps. The big FINISHED stamp uses `copy(fontSize = 22.sp, lineHeight = 26.sp)`. |
+| `quote` | Literata italic | 16 / 24 | 400 | 0 | Quotes on index cards. The quote card image uses `copy(fontSize = 22.sp, lineHeight = 30.sp)`. |
+
+Bundle only Literata Italic 400.
 
 ### 2.3 Shape, spacing and elevation
 
