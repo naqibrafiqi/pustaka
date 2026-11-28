@@ -80,7 +80,7 @@ Bundle the fonts in `res/font`, because the app is offline and can't rely on dow
 |---|---|
 | **Bricolage Grotesque** (variable, 400–800) | display, headline, and the titles of books and series |
 | **Plus Jakarta Sans** (400–800) | title, body, label: everything else in the UI |
-| **DM Mono** (400, 500) | Catalogue fields, stamps, page numbers, small caps labels (`VOL. 02 · P. 128`) |
+| **DM Mono** (500) | Catalogue fields, stamps, page numbers, small caps labels (`VOL. 02 · P. 128`) |
 | **Literata** (italic) | Quotes on index cards and quote cards. The reader keeps its own fonts. |
 
 | M3 style | Family | Size / line | Weight | Tracking |
