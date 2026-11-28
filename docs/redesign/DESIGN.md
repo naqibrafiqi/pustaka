@@ -35,19 +35,22 @@ Mapped to the M3 `ColorScheme` roles, so M3 components pick them up without extr
 | onSecondary | `#FFFFFF` | `#3F2E00` | |
 | secondaryContainer | `#F2B33D` | `#F5C25A` | Ribbon: nav indicator, FAB, current volume |
 | onSecondaryContainer | `#2A1E00` | `#2A1E00` | |
-| tertiary | `#C63D22` | `#FF8F70` | Stamp: stamps, today's mark, the card's red rule |
+| tertiary | `#A83218` | `#FF8F70` | Stamp: stamps, today's mark, the card's red rule |
 | onTertiary | `#FFFFFF` | `#5A1404` | |
 | tertiaryContainer | `#FFDCD3` | `#7A2A18` | |
 | onTertiaryContainer | `#5A1404` | `#FFDCD3` | |
 | surface / background | `#F6F2EA` | `#12151C` | Paper |
 | onSurface | `#1B1F2A` | `#ECE8DF` | Type |
-| onSurfaceVariant | `#5A5F6E` | `#A3A7B3` | Secondary text |
+| onSurfaceVariant | `#555A69` | `#A3A7B3` | Secondary text |
+| surfaceVariant | `#E0D8C9` | `#343A4A` | The same as surfaceContainerHighest |
+| surfaceDim | `#DDD5C6` | `#12151C` | |
+| surfaceBright | `#F6F2EA` | `#343A4A` | |
 | surfaceContainerLowest | `#FFFFFF` | `#0D1016` | |
 | surfaceContainerLow | `#FFFFFF` | `#1B1F29` | Cards |
 | surfaceContainer | `#ECE5D8` | `#232836` | Tiles, chips, the "shelf" grey |
 | surfaceContainerHigh | `#E6DFD1` | `#2C3242` | |
 | surfaceContainerHighest | `#E0D8C9` | `#343A4A` | |
-| outline | `#7A7F8C` | `#8C91A0` | |
+| outline | `#6E7380` | `#8C91A0` | |
 | outlineVariant | `#D9D0C0` | `#343A4A` | Borders, dividers |
 | inverseSurface | `#1B1F2A` | `#ECE8DF` | Snackbars |
 | inverseOnSurface | `#ECE8DF` | `#1B1F2A` | |
@@ -63,6 +66,7 @@ Mapped to the M3 `ColorScheme` roles, so M3 components pick them up without extr
 | cardRule | `#C9D2F0` | `#33406B` | Ruled lines on the catalogue card |
 | indexRule | `#E05A3A` | `#E05A3A` | The red top line on index cards |
 | highlightYellow / Green / Blue / Pink (paper) | `#FFF4C7` `#DFF1D6` `#DCE8FF` `#FFE0E6` | same | Index cards (they stay light in dark mode, like paper) |
+| onHighlight | `#1B1F2A` | `#1B1F2A` | Text on index cards. It stays dark in both themes because the papers do. |
 
 **Book tint.** Each book gets a colour taken from its cover. Spines and the Continue card use it at full strength. Tinted containers mix it at about 15% over `surfaceContainerLow`. The plan covers extracting and caching it.
 
