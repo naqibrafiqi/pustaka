@@ -438,8 +438,8 @@
     <string name="settings_hidden_none">Nothing hidden</string>
     <string name="settings_hidden_both">%1$s and %2$s</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_dynamic_colours">Dynamic colours</string>
-    <string name="settings_dynamic_colours_summary">Use colours from your wallpaper</string>
+    <string name="settings_dynamic_colours">Dynamic colors</string>
+    <string name="settings_dynamic_colours_summary">Use colors from your wallpaper</string>
     <string name="settings_reading">Reading</string>
     <string name="settings_reader_settings">Reader settings</string>
     <string name="settings_reader_settings_summary">Brightness, theme, font, text size, spacing, margins and scrolling</string>
@@ -481,9 +481,9 @@
     <string name="about_source_code">Source code</string>
     <string name="about_how_made_title">How Pustaka is made</string>
     <string name="about_how_made">Pustaka is vibe coded. Its code, tests and docs are written by Claude, Anthropic\'s AI model, working in Claude Code. The project owner decides what the app should do, and reviews and tries out each part before it\'s added.</string>
-    <string name="licences_title">Open-source licences</string>
+    <string name="licences_title">Open-source licenses</string>
     <string name="licences_summary">The libraries Pustaka is built with</string>
-    <string name="licences_explanation">Pustaka is built with these open-source projects. Tap one to read its licence.</string>
+    <string name="licences_explanation">Pustaka is built with these open-source projects. Tap one to read its license.</string>
 
     <!-- First launch -->
     <string name="welcome_title">Welcome to Pustaka</string>
@@ -504,6 +504,10 @@
     <string name="licence_library_guava">Used by AndroidX Media3, which Readium uses.</string>
     <string name="licence_library_accompanist">Drawing images, used by Coil.</string>
     <string name="licence_library_material_symbols">The icons.</string>
+    <string name="license_library_bricolage_grotesque_font">Headlines and book titles.</string>
+    <string name="license_library_plus_jakarta_sans_font">Most of the text in the app.</string>
+    <string name="license_library_dm_mono_font">Labels, stamps and page numbers.</string>
+    <string name="license_library_literata_font">Quotes on index cards and quote cards.</string>
     <string name="licence_library_coil">Loads book covers.</string>
     <string name="licence_library_okhttp_and_okio">Used by Coil.</string>
     <string name="licence_library_timber">Logging, used by Readium.</string>
@@ -512,5 +516,5 @@
     <string name="licence_library_jspecify_jsr_305_and_javax_inject">Annotations used by other libraries.</string>
 
     <string name="about_open_in_browser">Open in browser</string>
-    <string name="licences_read">Read licence</string>
+    <string name="licences_read">Read license</string>
 </resources>

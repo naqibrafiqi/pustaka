@@ -1,14 +1,39 @@
-package my.naqibrafiqi.pustaka.ui.feature.settings.screen.about
+package my.naqibrafiqi.pustaka.ui.feature.settings.screen.license
 
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import my.naqibrafiqi.pustaka.R
 
-/** A licence the app ships the full text of. */
+/** A license the app ships the full text of. */
 enum class Licence(val title: String, @param:RawRes val textRes: Int) {
-    APACHE_2_0("Apache License 2.0", R.raw.licence_apache_2_0),
-    BSD_3_CLAUSE_READIUM("BSD 3-Clause License", R.raw.licence_bsd_3_readium),
-    MIT_JSOUP("MIT License", R.raw.licence_mit_jsoup),
+    APACHE_2_0(
+        title = "Apache License 2.0",
+        textRes = R.raw.licence_apache_2_0
+    ),
+    BSD_3_CLAUSE_READIUM(
+        title = "BSD 3-Clause License",
+        textRes = R.raw.licence_bsd_3_readium
+    ),
+    MIT_JSOUP(
+        title = "MIT License",
+        textRes = R.raw.licence_mit_jsoup
+    ),
+    BRICOLAGE_GROTESQUE_OFL(
+        title = "SIL Open Font License 1.1",
+        textRes = R.raw.licence_ofl_bricolage_grotesque
+    ),
+    PLUS_JAKARTA_SANS_OFL(
+        title = "SIL Open Font License 1.1",
+        textRes = R.raw.licence_ofl_plus_jakarta_sans
+    ),
+    DM_MONO_OFL(
+        title = "SIL Open Font License 1.1",
+        textRes = R.raw.licence_ofl_dm_mono
+    ),
+    LITERATA_OFL(
+        title = "SIL Open Font License 1.1",
+        textRes = R.raw.licence_ofl_literata
+    )
 }
 
 /** A library, or a family of libraries, that Pustaka includes. */
@@ -83,6 +108,34 @@ val OpenSourceLibraries: List<OpenSourceLibrary> = listOf(
         url = "https://github.com/google/material-design-icons",
         licence = Licence.APACHE_2_0,
         description = R.string.licence_library_material_symbols,
+    ),
+    OpenSourceLibrary(
+        name = "Bricolage Grotesque",
+        author = "Mathieu Triay",
+        url = "https://github.com/ateliertriay/bricolage",
+        licence = Licence.BRICOLAGE_GROTESQUE_OFL,
+        description = R.string.license_library_bricolage_grotesque_font
+    ),
+    OpenSourceLibrary(
+        name = "Plus Jakarta Sans",
+        author = "Tokotype",
+        url = "https://github.com/tokotype/PlusJakartaSans",
+        licence = Licence.PLUS_JAKARTA_SANS_OFL,
+        description = R.string.license_library_plus_jakarta_sans_font
+    ),
+    OpenSourceLibrary(
+        name = "DM Mono",
+        author = "Colophon Foundry",
+        url = "https://github.com/googlefonts/dm-mono",
+        licence = Licence.DM_MONO_OFL,
+        description = R.string.license_library_dm_mono_font
+    ),
+    OpenSourceLibrary(
+        name = "Literata",
+        author = "TypeTogether",
+        url = "https://github.com/googlefonts/literata",
+        licence = Licence.LITERATA_OFL,
+        description = R.string.license_library_literata_font
     ),
     OpenSourceLibrary(
         name = "Coil",

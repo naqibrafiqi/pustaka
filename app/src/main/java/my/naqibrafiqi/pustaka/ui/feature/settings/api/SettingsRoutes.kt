@@ -18,6 +18,6 @@ data object AboutRoute : NavKey
 @Serializable
 data object LicencesRoute : NavKey
 
-/** One library's licence, by its index in the list of open-source libraries. */
+/** One library's license, by its index in the list of open-source libraries. */
 @Serializable
 data class LicenceRoute(val libraryIndex: Int) : NavKey

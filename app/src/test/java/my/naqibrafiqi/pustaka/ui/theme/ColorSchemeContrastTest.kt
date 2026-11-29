@@ -1,16 +1,12 @@
 package my.naqibrafiqi.pustaka.ui.theme
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.max
-import kotlin.math.min
 
 /**
- * Checks that text and icons in Pustaka's own colours are readable: at least 4.5:1 for every
- * colour that's drawn on top of another (WCAG AA for normal text), and 3:1 for outlines, which
+ * Checks that text and icons in Pustaka's own colors are readable: at least 4.5:1 for every
+ * color that's drawn on top of another (WCAG AA for normal text), and 3:1 for outlines, which
  * mark the edges of controls (WCAG AA for non-text contrast).
  */
 class ColorSchemeContrastTest {
@@ -34,14 +30,27 @@ class ColorSchemeContrastTest {
                 "surfaceBright" to surfaceBright,
             )
         }
+
         val textPairs = with(scheme) {
             listOf(
                 Triple("onPrimary", onPrimary, primary to "primary"),
-                Triple("onPrimaryContainer", onPrimaryContainer, primaryContainer to "primaryContainer"),
+                Triple(
+                    "onPrimaryContainer",
+                    onPrimaryContainer,
+                    primaryContainer to "primaryContainer"
+                ),
                 Triple("onSecondary", onSecondary, secondary to "secondary"),
-                Triple("onSecondaryContainer", onSecondaryContainer, secondaryContainer to "secondaryContainer"),
+                Triple(
+                    "onSecondaryContainer",
+                    onSecondaryContainer,
+                    secondaryContainer to "secondaryContainer"
+                ),
                 Triple("onTertiary", onTertiary, tertiary to "tertiary"),
-                Triple("onTertiaryContainer", onTertiaryContainer, tertiaryContainer to "tertiaryContainer"),
+                Triple(
+                    "onTertiaryContainer",
+                    onTertiaryContainer,
+                    tertiaryContainer to "tertiaryContainer"
+                ),
                 Triple("onError", onError, error to "error"),
                 Triple("onErrorContainer", onErrorContainer, errorContainer to "errorContainer"),
                 Triple("onBackground", onBackground, background to "background"),
@@ -74,12 +83,9 @@ class ColorSchemeContrastTest {
             if (ratio < 3.0) "outline on $surfaceName: %.2f".format(ratio) else null
         }
 
-        assertTrue("Low contrast in the $name scheme:\n" + failures.joinToString("\n"), failures.isEmpty())
-    }
-
-    private fun contrast(a: Color, b: Color): Double {
-        val la = a.luminance().toDouble()
-        val lb = b.luminance().toDouble()
-        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+        assertTrue(
+            "Low contrast in the $name scheme:\n" + failures.joinToString("\n"),
+            failures.isEmpty()
+        )
     }
 }

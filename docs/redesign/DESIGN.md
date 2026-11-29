@@ -35,19 +35,22 @@ Mapped to the M3 `ColorScheme` roles, so M3 components pick them up without extr
 | onSecondary | `#FFFFFF` | `#3F2E00` | |
 | secondaryContainer | `#F2B33D` | `#F5C25A` | Ribbon: nav indicator, FAB, current volume |
 | onSecondaryContainer | `#2A1E00` | `#2A1E00` | |
-| tertiary | `#C63D22` | `#FF8F70` | Stamp: stamps, today's mark, the card's red rule |
+| tertiary | `#A83218` | `#FF8F70` | Stamp: stamps, today's mark, the card's red rule |
 | onTertiary | `#FFFFFF` | `#5A1404` | |
 | tertiaryContainer | `#FFDCD3` | `#7A2A18` | |
 | onTertiaryContainer | `#5A1404` | `#FFDCD3` | |
 | surface / background | `#F6F2EA` | `#12151C` | Paper |
 | onSurface | `#1B1F2A` | `#ECE8DF` | Type |
-| onSurfaceVariant | `#5A5F6E` | `#A3A7B3` | Secondary text |
+| onSurfaceVariant | `#555A69` | `#A3A7B3` | Secondary text |
+| surfaceVariant | `#E0D8C9` | `#343A4A` | The same as surfaceContainerHighest |
+| surfaceDim | `#DDD5C6` | `#12151C` | |
+| surfaceBright | `#F6F2EA` | `#343A4A` | |
 | surfaceContainerLowest | `#FFFFFF` | `#0D1016` | |
 | surfaceContainerLow | `#FFFFFF` | `#1B1F29` | Cards |
 | surfaceContainer | `#ECE5D8` | `#232836` | Tiles, chips, the "shelf" grey |
 | surfaceContainerHigh | `#E6DFD1` | `#2C3242` | |
 | surfaceContainerHighest | `#E0D8C9` | `#343A4A` | |
-| outline | `#7A7F8C` | `#8C91A0` | |
+| outline | `#6E7380` | `#8C91A0` | |
 | outlineVariant | `#D9D0C0` | `#343A4A` | Borders, dividers |
 | inverseSurface | `#1B1F2A` | `#ECE8DF` | Snackbars |
 | inverseOnSurface | `#ECE8DF` | `#1B1F2A` | |
@@ -63,6 +66,7 @@ Mapped to the M3 `ColorScheme` roles, so M3 components pick them up without extr
 | cardRule | `#C9D2F0` | `#33406B` | Ruled lines on the catalogue card |
 | indexRule | `#E05A3A` | `#E05A3A` | The red top line on index cards |
 | highlightYellow / Green / Blue / Pink (paper) | `#FFF4C7` `#DFF1D6` `#DCE8FF` `#FFE0E6` | same | Index cards (they stay light in dark mode, like paper) |
+| onHighlight | `#1B1F2A` | `#1B1F2A` | Text on index cards. It stays dark in both themes because the papers do. |
 
 **Book tint.** Each book gets a colour taken from its cover. Spines and the Continue card use it at full strength. Tinted containers mix it at about 15% over `surfaceContainerLow`. The plan covers extracting and caching it.
 
@@ -76,7 +80,7 @@ Bundle the fonts in `res/font`, because the app is offline and can't rely on dow
 |---|---|
 | **Bricolage Grotesque** (variable, 400–800) | display, headline, and the titles of books and series |
 | **Plus Jakarta Sans** (400–800) | title, body, label: everything else in the UI |
-| **DM Mono** (400, 500) | Catalogue fields, stamps, page numbers, small caps labels (`VOL. 02 · P. 128`) |
+| **DM Mono** (500) | Catalogue fields, stamps, page numbers, small caps labels (`VOL. 02 · P. 128`) |
 | **Literata** (italic) | Quotes on index cards and quote cards. The reader keeps its own fonts. |
 
 | M3 style | Family | Size / line | Weight | Tracking |
@@ -94,7 +98,14 @@ Bundle the fonts in `res/font`, because the app is offline and can't rely on dow
 | labelMedium | Jakarta | 13 / 18 | 600 | 0 |
 | labelSmall | DM Mono | 11 / 14 | 500 | +1.2, upper case |
 
-Add one extra style, `PustakaTypography.stamp` (DM Mono 500, upper case, +1.5 tracking), for stamps.
+Add two extra styles on `PustakaTypography`, outside M3's `Typography`:
+
+| Extra style | Family | Size / line | Weight | Tracking | Use |
+|---|---|---|---|---|---|
+| `stamp` | DM Mono | 12 / 16 | 500 | +1.5, upper case | Stamps. The big FINISHED stamp uses `copy(fontSize = 22.sp, lineHeight = 26.sp)`. |
+| `quote` | Literata italic | 16 / 24 | 400 | 0 | Quotes on index cards. The quote card image uses `copy(fontSize = 22.sp, lineHeight = 30.sp)`. |
+
+Bundle only Literata Italic 400.
 
 ### 2.3 Shape, spacing and elevation
 
