@@ -84,13 +84,18 @@ fun SettingsScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopBar(title = stringResource(R.string.navigation_label_settings)) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopBar(title = stringResource(id = R.string.navigation_label_settings))
+        },
+        snackbarHost = {
+            SnackbarHost(snackbarHostState)
+        },
     ) { innerPadding ->
         if (state == null) {
             LoadingState(Modifier.padding(innerPadding))
             return@Scaffold
         }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -98,54 +103,91 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .centredContentWidth(),
         ) {
-            SectionTitle(stringResource(R.string.navigation_label_library))
+            SectionTitle(title = stringResource(id = R.string.navigation_label_library))
+
             SettingsItem(
-                title = stringResource(R.string.settings_library_folder),
+                title = stringResource(id = R.string.settings_library_folder),
                 summary = state.libraryFolderPath,
                 iconRes = R.drawable.folder_managed,
                 onClick = actions::chooseFolder,
             )
+
             if (!state.isDefaultLibraryFolder) {
                 SettingsItem(
-                    title = stringResource(R.string.settings_use_default_folder),
+                    title = stringResource(id = R.string.settings_use_default_folder),
                     summary = state.defaultLibraryFolderPath,
                     iconRes = R.drawable.undo,
                     onClick = actions::useDefaultFolder,
                 )
             }
+
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_rescan)) },
-                supportingContent = {
-                    Text(stringResource(if (isScanning) R.string.settings_scanning else R.string.settings_rescan_summary))
+                headlineContent = {
+                    Text(text = stringResource(id = R.string.settings_rescan))
                 },
-                leadingContent = { Icon(painterResource(R.drawable.sync), contentDescription = null) },
+                supportingContent = {
+                    Text(text = stringResource(id = if (isScanning) R.string.settings_scanning else R.string.settings_rescan_summary))
+                },
+                leadingContent = {
+                    Icon(
+                        painter = painterResource(id = R.drawable.sync),
+                        contentDescription = null
+                    )
+                },
                 trailingContent = if (isScanning) {
-                    { CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp) }
+                    {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp
+                        )
+                    }
                 } else {
                     null
                 },
-                modifier = Modifier.clickable(enabled = !isScanning, onClick = actions::rescan),
+                modifier = Modifier.clickable(
+                    enabled = !isScanning,
+                    onClick = actions::rescan
+                ),
             )
+
             SettingsItem(
-                title = stringResource(R.string.settings_hidden_items),
+                title = stringResource(id = R.string.settings_hidden_items),
                 summary = state.hiddenLabel.asString(),
                 iconRes = R.drawable.bookmark_remove,
                 onClick = actions::openHiddenItems,
             )
 
-            SectionTitle(stringResource(R.string.settings_appearance))
+            SectionTitle(title = stringResource(id = R.string.settings_appearance))
+
             SettingsItem(
-                title = stringResource(R.string.reader_setting_theme),
-                summary = stringResource(state.appTheme.label),
+                title = stringResource(id = R.string.reader_setting_theme),
+                summary = stringResource(id = state.appTheme.label),
                 iconRes = R.drawable.donut_large,
-                onClick = { themeDialogOpen = true },
+                onClick = {
+                    themeDialogOpen = true
+                },
             )
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.settings_dynamic_colours)) },
-                    supportingContent = { Text(stringResource(R.string.settings_dynamic_colours_summary)) },
-                    leadingContent = { Icon(painterResource(R.drawable.stylus_brush), contentDescription = null) },
-                    trailingContent = { Switch(checked = state.dynamicColor, onCheckedChange = null) },
+                    headlineContent = {
+                        Text(text = stringResource(id = R.string.settings_dynamic_colours))
+                    },
+                    supportingContent = {
+                        Text(text = stringResource(id = R.string.settings_dynamic_colours_summary))
+                    },
+                    leadingContent = {
+                        Icon(
+                            painter = painterResource(id = R.drawable.stylus_brush),
+                            contentDescription = null
+                        )
+                    },
+                    trailingContent = {
+                        Switch(
+                            checked = state.dynamicColor,
+                            onCheckedChange = null
+                        )
+                    },
                     modifier = Modifier.toggleable(
                         value = state.dynamicColor,
                         role = Role.Switch,
@@ -154,30 +196,39 @@ fun SettingsScreen(
                 )
             }
 
-            SectionTitle(stringResource(R.string.settings_reading))
+            SectionTitle(title = stringResource(id = R.string.settings_reading))
+
             SettingsItem(
-                title = stringResource(R.string.settings_reader_settings),
-                summary = stringResource(R.string.settings_reader_settings_summary),
+                title = stringResource(id = R.string.settings_reader_settings),
+                summary = stringResource(id = R.string.settings_reader_settings_summary),
                 iconRes = R.drawable.menu_book,
                 onClick = actions::openReaderSettings,
             )
 
-            SectionTitle(stringResource(R.string.settings_storage))
-            StorageItems(storage, isScanning, actions::clearCovers)
+            SectionTitle(title = stringResource(id = R.string.settings_storage))
 
-            SectionTitle(stringResource(R.string.settings_about))
+            StorageItems(
+                storage = storage,
+                isScanning = isScanning,
+                onClearCovers = actions::clearCovers
+            )
+
+            SectionTitle(title = stringResource(id = R.string.settings_about))
+
             SettingsItem(
-                title = stringResource(R.string.about_title),
-                summary = stringResource(R.string.settings_about_summary),
+                title = stringResource(id = R.string.about_title),
+                summary = stringResource(id = R.string.settings_about_summary),
                 iconRes = R.drawable.info,
                 onClick = actions::openAbout,
             )
+
             SettingsItem(
-                title = stringResource(R.string.licences_title),
-                summary = stringResource(R.string.licences_summary),
+                title = stringResource(id = R.string.licences_title),
+                summary = stringResource(id = R.string.licences_summary),
                 iconRes = R.drawable.article,
                 onClick = actions::openLicences,
             )
+
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -197,47 +248,95 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = onDismissFolderChange,
             title = {
-                Text(stringResource(if (change.isDefault) R.string.settings_folder_change_default_title else R.string.settings_folder_change_title))
+                Text(text = stringResource(id = if (change.isDefault) R.string.settings_folder_change_default_title else R.string.settings_folder_change_title))
             },
-            text = { Text(stringResource(R.string.settings_folder_change_message, change.path)) },
-            confirmButton = { TextButton(onClick = onConfirmFolderChange) { Text(stringResource(R.string.settings_folder_change_confirm)) } },
-            dismissButton = { TextButton(onClick = onDismissFolderChange) { Text(stringResource(R.string.common_cancel)) } },
+            text = {
+                Text(
+                    text = stringResource(
+                        id = R.string.settings_folder_change_message,
+                        change.path
+                    )
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = onConfirmFolderChange) {
+                    Text(text = stringResource(id = R.string.settings_folder_change_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = onDismissFolderChange) {
+                    Text(text = stringResource(id = R.string.common_cancel))
+                }
+            }
         )
     }
 }
 
 @Composable
-private fun StorageItems(storage: StorageReport?, isScanning: Boolean, onClearCovers: () -> Unit) {
-    val measuring = stringResource(R.string.settings_measuring)
+private fun StorageItems(
+    storage: StorageReport?,
+    isScanning: Boolean,
+    onClearCovers: () -> Unit
+) {
+    val measuring = stringResource(id = R.string.settings_measuring)
+
     SettingsItem(
-        title = stringResource(R.string.search_books),
+        title = stringResource(id = R.string.search_books),
         summary = storage?.let {
-            stringResource(R.string.settings_storage_books, formatBytes(it.bookFiles), booksLabel(it.bookCount).asString())
+            stringResource(
+                id = R.string.settings_storage_books,
+                formatBytes(it.bookFiles),
+                booksLabel(it.bookCount).asString()
+            )
         } ?: measuring,
         iconRes = R.drawable.book_5,
     )
+
     ListItem(
-        headlineContent = { Text(stringResource(R.string.settings_cover_cache)) },
+        headlineContent = {
+            Text(stringResource(id = R.string.settings_cover_cache))
+        },
         supportingContent = {
             Text(
-                when {
+                text = when {
                     storage == null -> measuring
-                    isScanning -> stringResource(R.string.settings_cover_cache_reading, formatBytes(storage.covers))
-                    else -> stringResource(R.string.settings_cover_cache_summary, formatBytes(storage.covers))
+
+                    isScanning -> stringResource(
+                        id = R.string.settings_cover_cache_reading,
+                        formatBytes(storage.covers)
+                    )
+
+                    else -> stringResource(
+                        id = R.string.settings_cover_cache_summary,
+                        formatBytes(storage.covers)
+                    )
                 }
             )
         },
-        leadingContent = { Icon(painterResource(R.drawable.broken_image), contentDescription = null) },
+        leadingContent = {
+            Icon(
+                painter = painterResource(id = R.drawable.broken_image),
+                contentDescription = null
+            )
+        },
         trailingContent = {
             TextButton(
                 onClick = onClearCovers,
                 enabled = storage != null && storage.covers > 0 && !isScanning,
-            ) { Text(stringResource(R.string.settings_cover_cache_clear)) }
-        },
+            ) {
+                Text(stringResource(id = R.string.settings_cover_cache_clear))
+            }
+        }
     )
+
     SettingsItem(
-        title = stringResource(R.string.settings_app_data),
-        summary = storage?.let { stringResource(R.string.settings_app_data_summary, formatBytes(it.appData)) } ?: measuring,
+        title = stringResource(id = R.string.settings_app_data),
+        summary = storage?.let {
+            stringResource(
+                id = R.string.settings_app_data_summary,
+                formatBytes(it.appData)
+            )
+        } ?: measuring,
         iconRes = R.drawable.storage,
     )
 }
@@ -250,47 +349,91 @@ private fun SectionTitle(title: String) {
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
-            .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp)
+            .padding(
+                start = 16.dp,
+                end = 16.dp,
+                top = 24.dp,
+                bottom = 8.dp
+            )
             .semantics { heading() },
     )
 }
 
 @Composable
-private fun SettingsItem(title: String, summary: String, iconRes: Int, onClick: (() -> Unit)? = null) {
+private fun SettingsItem(
+    title: String,
+    summary: String,
+    iconRes: Int,
+    onClick: (() -> Unit)? = null
+) {
     ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = { Text(summary) },
-        leadingContent = { Icon(painterResource(iconRes), contentDescription = null) },
+        headlineContent = {
+            Text(text = title)
+        },
+        supportingContent = {
+            Text(text = summary)
+        },
+        leadingContent = {
+            Icon(
+                painter = painterResource(id = iconRes),
+                contentDescription = null
+            )
+        },
         modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier,
     )
 }
 
 @Composable
-private fun ThemeDialog(selected: AppTheme, onSelect: (AppTheme) -> Unit, onDismiss: () -> Unit) {
+private fun ThemeDialog(
+    selected: AppTheme,
+    onSelect: (AppTheme) -> Unit,
+    onDismiss: () -> Unit
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.reader_setting_theme)) },
+        title = {
+            Text(text = stringResource(id = R.string.reader_setting_theme))
+        },
         text = {
             Column(Modifier.selectableGroup()) {
                 AppTheme.entries.forEach { theme ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .selectable(selected = theme == selected, role = Role.RadioButton) { onSelect(theme) }
+                            .selectable(
+                                selected = theme == selected,
+                                role = Role.RadioButton
+                            ) {
+                                onSelect(theme)
+                            }
                             .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        RadioButton(selected = theme == selected, onClick = null)
-                        Text(stringResource(theme.label), modifier = Modifier.padding(start = 16.dp))
+                        RadioButton(
+                            selected = theme == selected,
+                            onClick = null
+                        )
+
+                        Text(
+                            text = stringResource(id = theme.label),
+                            modifier = Modifier.padding(start = 16.dp)
+                        )
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(id = R.string.common_cancel))
+            }
+        },
     )
 }
 
-@Preview(showBackground = true, heightDp = 1400)
+@Preview(
+    showBackground = true,
+    heightDp = 1400
+)
 @Composable
 private fun SettingsScreenPreview() {
     PustakaTheme {
@@ -304,7 +447,12 @@ private fun SettingsScreenPreview() {
                 appTheme = AppTheme.SYSTEM,
                 dynamicColor = false,
             ),
-            storage = StorageReport(bookFiles = 182_400_000, bookCount = 8, covers = 3_400_000, appData = 512_000),
+            storage = StorageReport(
+                bookFiles = 182_400_000,
+                bookCount = 8,
+                covers = 3_400_000,
+                appData = 512_000
+            ),
             isScanning = false,
             folderChange = null,
             snackbarHostState = remember { SnackbarHostState() },

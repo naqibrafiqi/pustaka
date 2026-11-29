@@ -26,7 +26,7 @@ Fill in each one before its phase starts.
 
 | # | Decision | Options | Your call |
 |---|---|---|---|
-| D37 | The Ink & Stamp identity (colours, fonts, shapes) | Adopt / Adapt / Keep warm paper | |
+| D37 | The Ink & Stamp identity (colours, fonts, shapes) | Adopt / Adapt / Keep warm paper | Adopt |
 | D38 | 3 tabs plus a nav pill, with Settings moved to Home's top bar | Adopt / Keep 4 tabs (restyled) | |
 | D39 | Now-reading bar | Adopt / Drop | |
 | D40 | Home: streak ticket and Continue carousel | Adopt / Adapt / Keep | |
